@@ -16,4 +16,4 @@ AI was used exclusively to verify that .apworld code was functioning correctly.
 
 AI was used only as a linter to be sure that a change made by someone would not crash a game when inserted in an ActionScript.
 
-AI didn't write code, changed texts, images, modified flows or anything else in the mod
+AI have only been used for helping me debugging error. AI didn't write code, changed texts, images, modified flows or anything else in the mod
