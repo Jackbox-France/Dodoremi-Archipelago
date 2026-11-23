@@ -52,19 +52,19 @@ songs_to_difficulties={
 #building ITEM_NAME_TO_ID. A more readable dict can be found in the .txt
 songs = []
 songdiff = []
+
+# Used in the world.py
+UNLOCK_REQUIREMENTS = {}
+
 count = 1
 for song, difficulties in songs_to_difficulties.items():
  if song != "Dodo Re Mi":
   all = {}
   for i in range(len(difficulties)):
    temp = {}
-   if i == 0:
-    temp[f"{song} - Difficulty {difficulties[i]} Unlock"] = count
-    count += 1
-   else:
-    for j in range(1, i + 2):
-     temp[f"{song} - Difficulty {difficulties[i]} Unlock: Part {j}/{i + 1}"] = count
-     count += 1
+   temp[f"{song} - Difficulty {difficulties[i]} Unlock"] = count
+   UNLOCK_REQUIREMENTS[f"{song} - Difficulty {difficulties[i]} Unlock"] = i + 1
+   count += 1
    songdiff.append(temp)
    all.update(temp)
  songs.append(all)
@@ -75,12 +75,8 @@ for liste in songs:
   ITEM_NAME_TO_ID[item] = value
 
 
-BIRDS_TO_ID={
- f"Bird n°{i}":291+i for i in range(1,151)
-}
-
-ITEM_NAME_TO_ID.update({"Dodo Re Mi Unlock" :286})
-ITEM_NAME_TO_ID.update(BIRDS_TO_ID)
+ITEM_NAME_TO_ID.update({"Dodo Re Mi Unlock" :293})
+ITEM_NAME_TO_ID.update({"Bird": 292})
 
 DEFAULT_ITEM_CLASSIFICATIONS={
 song: ItemClassification.progression for song in ITEM_NAME_TO_ID.keys()
@@ -123,20 +119,21 @@ def create_item_with_correct_classification(world:DodoReMiWorld,name:str):
 
 
 def create_all_items(world:DodoReMiWorld):
- from .locations import locations_to_id
  start=get_a_random_song(world)
  itempool = [
   world.create_item(name)
-  for name in ITEM_NAME_TO_ID if name not in BIRDS_TO_ID and name not in start and name != "Dodo Re Mi Unlock"
+  for name in ITEM_NAME_TO_ID if name != "Bird" and name not in start and name != "Dodo Re Mi Unlock"
+  for _ in range(world.unlock_requirements.get(name, 0))
  ]
- for i in range(1, world.options.birds + 1):
-  itempool.append(world.create_item(f"Bird n°{i}"))
+ for _ in range(world.options.birds):
+  itempool.append(world.create_item("Bird"))
  for name in start.keys():
-  world.push_precollected(world.create_item(name))
+  for _ in range(world.unlock_requirements[name]):
+   world.push_precollected(world.create_item(name))
 
  #creating filler items -- to the end of this file
  number_of_items = len(itempool)
- needed_number_of_filler_items = len(locations_to_id)-number_of_items
+ needed_number_of_filler_items = len(world.multiworld.get_unfilled_locations(world.player))-number_of_items
  itempool+=[world.create_filler() for _ in range(needed_number_of_filler_items)]
 
  world.multiworld.itempool+=itempool

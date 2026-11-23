@@ -2,35 +2,35 @@
   "unlock": {
     "type": "item_unlock",
     "difficulty": {
-      "2": "532",
-      "3": "533",
-      "4": "534",
-      "5": "535"
+      "2": "105",
+      "3": "106",
+      "4": "107",
+      "5": "108"
     }
   },
   "progress": {
     "song": {
-      "survived": "343",
-      "bronze": "344",
-      "silver": "345",
-      "gold": "346"
+      "survived": "33000",
+      "bronze": "33001",
+      "silver": "33002",
+      "gold": "33003"
     },
     "difficulty": {
       "2": {
-        "survived": "347",
-        "perfect": "348"
+        "survived": "33004",
+        "perfect": "33005"
       },
       "3": {
-        "survived": "349",
-        "perfect": "350"
+        "survived": "33006",
+        "perfect": "33007"
       },
       "4": {
-        "survived": "351",
-        "perfect": "352"
+        "survived": "33008",
+        "perfect": "33009"
       },
       "5": {
-        "survived": "353",
-        "perfect": "354"
+        "survived": "33010",
+        "perfect": "33011"
       }
     }
   }

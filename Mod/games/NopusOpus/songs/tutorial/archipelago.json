@@ -2,20 +2,20 @@
   "unlock": {
     "type": "item_unlock",
     "difficulty": {
-      "4": "550"
+      "4": "123"
     }
   },
   "progress": {
     "song": {
-      "survived": "399",
-      "bronze": "400",
-      "silver": "401",
-      "gold": "402"
+      "survived": "38000",
+      "bronze": "38001",
+      "silver": "38002",
+      "gold": "38003"
     },
     "difficulty": {
       "4": {
-        "survived": "403",
-        "perfect": "404"
+        "survived": "38004",
+        "perfect": "38005"
       }
     }
   }

@@ -1,11 +1,11 @@
 {
   "unlock": {
     "type": "mcguffin_unlock",
-    "unlockItemNumber": "557"
+    "unlockItemNumber": "292"
   },
   "progress": {
     "song": {
-      "survived": "121",
+      "survived": "12000",
       "bronze": "122",
       "silver": "123",
       "gold": "124"

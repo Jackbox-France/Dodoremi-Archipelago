@@ -45,13 +45,12 @@ def create_and_connect_regions(world: DodoReMiWorld) -> None:
         regions.append(song_region)
         song_regions[song] = song_region
         if song == "Dodo Re Mi":
-            birds_required = (
-            int(world.options.birds) * int(world.options.birdsPercent) + 99) // 100
+            birds_required = world.victory_item_required
             main_menu.connect(
                 song_region,
                 f"Main Menu to {song}",
-                lambda state, required=birds_required: state.has_group(
-                    "Birds", world.player, required
+                lambda state, required=birds_required: state.has(
+                    "Bird", world.player, required
                 ),
             )
             continue
@@ -84,7 +83,7 @@ def create_and_connect_regions(world: DodoReMiWorld) -> None:
             # que ceux de la dernière chanson parcourue par la boucle.
             lambda state, required_unlock_sets=unlock_sets: any(
                 not group_items
-                or all(state.has(item_name, world.player) for item_name in group_items)
+                or all(state.has(item_name, world.player, world.unlock_requirements[item_name]) for item_name in group_items)
                 for group_items in required_unlock_sets
             ),
         )
@@ -104,7 +103,7 @@ def create_and_connect_regions(world: DodoReMiWorld) -> None:
                     # Capturer cette difficulté évite le problème de fermeture
                     # tardive des variables de boucle.
                     lambda state, required_unlock_items=difficulty_unlock_items: all(
-                        state.has(item_name, world.player)
+                        state.has(item_name, world.player, world.unlock_requirements[item_name])
                         for item_name in required_unlock_items
                     ),
                 )

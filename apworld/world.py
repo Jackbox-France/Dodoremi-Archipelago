@@ -21,7 +21,11 @@ class DodoReMiWorld(World):
     item_name_to_id = items.ITEM_NAME_TO_ID  # Placeholder for item name to ID mapping
 
     origin_region_name = "Main Menu"  # Starting region for the player
-    item_name_groups = {"Birds": set(items.BIRDS_TO_ID)}
+
+    def generate_early(self) -> None:
+        self.unlock_requirements = dict(items.UNLOCK_REQUIREMENTS)
+        self.victory_item_required = (int(self.options.birds) * int(self.options.birdsPercent) + 99) // 100
+
     def create_regions(self) -> None:
         regions.create_and_connect_regions(self)
         locations.create_all_locations(self)
@@ -37,3 +41,12 @@ class DodoReMiWorld(World):
 
     def get_filler_item_name(self) -> str:
         return items.get_random_filler_item_name(self)
+
+    def fill_slot_data(self) -> dict:
+        return {
+            "victory_item_required": self.victory_item_required,
+            # Item id -> Number of this item in this generation of the apworld
+            "unlock_requirements": {
+                str(items.ITEM_NAME_TO_ID[name]): count for name, count in self.unlock_requirements.items()
+            },
+        }
